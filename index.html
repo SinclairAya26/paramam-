@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de las Madres</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe0e6 50%, #fff0f3 100%);
+            font-family: 'Lora', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Pétalos flotantes */
+        .petal {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffb7c5 0%, #ff8fa3 100%);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.4;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(100vh) rotate(720deg) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            min-height: 100vh;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Columna Izquierda - Texto */
+        .text-section {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.15), 
+                        0 0 0 1px rgba(255, 182, 193, 0.3);
+            position: relative;
+            animation: slideInLeft 1.5s ease-out;
+            border: 2px solid rgba(255, 182, 193, 0.4);
+        }
+
+        .text-section::before {
+            content: '❝';
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            font-size: 60px;
+            color: #ff8fa3;
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .text-section::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            width: 100px;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 20 Q30 5 20 30 Q5 50 20 70 Q30 95 50 80 Q70 95 80 70 Q95 50 80 30 Q70 5 50 20Z" fill="%23ffb7c5" opacity="0.2"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: #c2185b;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(194, 24, 89, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff8fa3, transparent);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .message {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #5d4037;
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+        }
+
+        .message .highlight {
+            color: #c2185b;
+            font-weight: 600;
+        }
+
+        .signature {
+            margin-top: 30px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ad1457;
+        }
+
+        /* Columna Central - Ramo SVG */
+        .flowers-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .flower-frame {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            filter: drop-shadow(0 20px 40px rgba(194, 24, 89, 0.3));
+            transition: transform 0.5s ease;
+        }
+
+        .flower-frame:hover {
+            transform: scale(1.05);
+        }
+
+        .bouquet-svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .bouquet-wrapper {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .flower-caption {
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #ad1457;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.5s forwards;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Columna Derecha - Fotos */
+        .photos-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            align-items: center;
+            animation: slideInRight 1.5s ease-out;
+        }
+
+        .photo-card {
+            width: 100%;
+            max-width: 320px;
+            background: white;
+            padding: 12px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transform: rotate(var(--rotation));
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-card:nth-child(1) { --rotation: -3deg; }
+        .photo-card:nth-child(2) { --rotation: 2deg; }
+        .photo-card:nth-child(3) { --rotation: -2deg; }
+
+        .photo-card:hover {
+            transform: rotate(0deg) scale(1.08);
+            box-shadow: 0 20px 40px rgba(194, 24, 89, 0.2);
+            z-index: 10;
+        }
+
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff8fa3, #c2185b, #ff8fa3);
+            border-radius: 16px 16px 0 0;
+            z-index: 2;
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover .photo-wrapper img {
+            transform: scale(1.1);
+        }
+
+        /* Decoraciones de esquina */
+        .corner-decoration {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .corner-decoration.top-left {
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at top left, #ff8fa3, transparent 70%);
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 0;
+            right: 0;
+            background: radial-gradient(circle at bottom right, #ff8fa3, transparent 70%);
+        }
+
+        /* Animaciones */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 20px;
+            }
+            
+            .text-section, .photos-section {
+                max-width: 600px;
+                margin: 0 auto;
+                width: 100%;
+            }
+            
+            .flower-frame {
+                max-width: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+            
+            .text-section {
+                padding: 30px 25px;
+            }
+        }
+
+        .shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 3s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pétalos flotantes decorativos -->
+    <div class="petal" style="left: 10%; animation-duration: 12s; animation-delay: 0s; width: 15px; height: 15px;"></div>
+    <div class="petal" style="left: 25%; animation-duration: 15s; animation-delay: 2s; width: 20px; height: 20px;"></div>
+    <div class="petal" style="left: 40%; animation-duration: 10s; animation-delay: 4s; width: 12px; height: 12px;"></div>
+    <div class="petal" style="left: 60%; animation-duration: 14s; animation-delay: 1s; width: 18px; height: 18px;"></div>
+    <div class="petal" style="left: 75%; animation-duration: 11s; animation-delay: 3s; width: 16px; height: 16px;"></div>
+    <div class="petal" style="left: 90%; animation-duration: 13s; animation-delay: 5s; width: 14px; height: 14px;"></div>
+
+    <!-- Decoraciones de esquina -->
+    <div class="corner-decoration top-left"></div>
+    <div class="corner-decoration bottom-right"></div>
+
+    <div class="container">
+        <!-- Columna Izquierda: Texto -->
+        <div class="text-section">
+            <div class="shimmer"></div>
+            <h1 class="title">Feliz Día de las Madres</h1>
+            <p class="message">
+                En este día especial queremos celebrar tu <span class="highlight">amor incondicional</span>, tu sacrificio 
+                y dedicación. Eres la fuerza que nos impulsa, la luz que guía nuestros 
+                caminos y el corazón de nuestra familia. Tu sonrisa ilumina nuestros días 
+                y tu abrazo es nuestro refugio. Gracias por todo lo que haces, por cada 
+                momento compartido y por ser la mujer extraordinaria que eres. Te amamos 
+                infinitamente. ✨
+            </p>
+            <div class="signature">Con todo nuestro amor ❤️</div>
+        </div>
+
+        <!-- Columna Central: Ramo SVG -->
+        <div class="flowers-section">
+            <div class="flower-frame">
+                <div class="bouquet-wrapper">
+                    <svg class="bouquet-svg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="roseRed1" cx="30%" cy="30%">
+                                <stop offset="0%" stop-color="#ff6b8a"/>
+                                <stop offset="50%" stop-color="#e91e63"/>
+                                <stop offset="100%" stop-color="#880e4f"/>
+                            </radialGradient>
+                            <radialGradient id="roseRed2" cx="40%" cy="20%">
+                                <stop offset="0%" stop-color="#ff8a80"/>
+                                <stop offset="60%" stop-color="#d32f2f"/>
+                                <stop offset="100%" stop-color="#b71c1c"/>
+                            </radialGradient>
+                            <radialGradient id="rosePink" cx="35%" cy="25%">
+                                <stop offset="0%" stop-color="#ffcdd2"/>
+                                <stop offset="50%" stop-color="#f48fb1"/>
+                                <stop offset="100%" stop-color="#c2185b"/>
+                            </radialGradient>
+                            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#66bb6a"/>
+                                <stop offset="50%" stop-color="#2e7d32"/>
+                                <stop offset="100%" stop-color="#1b5e20"/>
+                            </linearGradient>
+                            <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#4caf50"/>
+                                <stop offset="50%" stop-color="#2e7d32"/>
+                                <stop offset="100%" stop-color="#1b5e20"/>
+                            </linearGradient>
+                            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff8a80"/>
+                                <stop offset="50%" stop-color="#f44336"/>
+                                <stop offset="100%" stop-color="#b71c1c"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Tallos -->
+                        <g id="stems">
+                            <path d="M200 450 Q190 350 185 250 Q180 150 160 80" stroke="url(#stemGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M200 450 Q205 360 210 260 Q215 160 230 90" stroke="url(#stemGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M200 450 Q195 380 190 300 Q185 220 170 150" stroke="url(#stemGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <path d="M200 450 Q210 370 220 290 Q230 210 250 140" stroke="url(#stemGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <path d="M200 450 Q200 390 200 310 Q200 230 190 160" stroke="url(#stemGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <path d="M200 450 Q205 400 215 320 Q225 240 240 170" stroke="url(#stemGrad)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Hojas -->
+                        <g id="leaves">
+                            <path d="M185 250 Q150 230 140 200 Q130 170 150 160 Q170 150 185 180 Q195 200 185 250Z" fill="url(#leafGrad)" opacity="0.9"/>
+                            <path d="M185 250 Q165 220 150 200" stroke="#1b5e20" stroke-width="1" fill="none"/>
+                            <path d="M170 150 Q130 130 120 100 Q110 70 130 60 Q150 50 170 80 Q180 100 170 150Z" fill="url(#leafGrad)" opacity="0.85"/>
+                            <path d="M170 150 Q145 120 125 95" stroke="#1b5e20" stroke-width="1" fill="none"/>
+                            <path d="M210 260 Q250 240 260 210 Q270 180 250 170 Q230 160 210 190 Q200 210 210 260Z" fill="url(#leafGrad)" opacity="0.9"/>
+                            <path d="M210 260 Q235 230 250 205" stroke="#1b5e20" stroke-width="1" fill="none"/>
+                            <path d="M230 140 Q270 120 280 90 Q290 60 270 50 Q250 40 230 70 Q220 90 230 140Z" fill="url(#leafGrad)" opacity="0.85"/>
+                            <path d="M230 140 Q255 110 275 85" stroke="#1b5e20" stroke-width="1" fill="none"/>
+                            <path d="M200 310 Q170 290 160 260 Q150 230 170 220 Q190 210 200 240 Q210 260 200 310Z" fill="url(#leafGrad)" opacity="0.8"/>
+                            <path d="M200 310 Q180 280 165 255" stroke="#1b5e20" stroke-width="1" fill="none"/>
+                            <path d="M190 200 Q170 180 165 160 Q160 140 175 135 Q190 130 195 150 Q200 170 190 200Z" fill="url(#leafGrad)" opacity="0.75"/>
+                            <path d="M220 200 Q240 180 245 160 Q250 140 235 135 Q220 130 215 150 Q210 170 220 200Z" fill="url(#leafGrad)" opacity="0.75"/>
+                        </g>
+
+                        <!-- Rosa Central -->
+                        <g id="rose-center" transform="translate(200, 120)">
+                            <ellipse cx="0" cy="-15" rx="35" ry="30" fill="url(#roseRed1)" transform="rotate(0)"/>
+                            <ellipse cx="20" cy="-5" rx="30" ry="28" fill="url(#roseRed2)" transform="rotate(45)"/>
+                            <ellipse cx="-20" cy="-5" rx="30" ry="28" fill="url(#roseRed1)" transform="rotate(-45)"/>
+                            <ellipse cx="15" cy="15" rx="28" ry="25" fill="url(#roseRed2)" transform="rotate(90)"/>
+                            <ellipse cx="-15" cy="15" rx="28" ry="25" fill="url(#roseRed1)" transform="rotate(-90)"/>
+                            <ellipse cx="0" cy="-25" rx="25" ry="22" fill="url(#roseRed1)" transform="rotate(20)"/>
+                            <ellipse cx="18" cy="-18" rx="22" ry="20" fill="url(#roseRed2)" transform="rotate(70)"/>
+                            <ellipse cx="-18" cy="-18" rx="22" ry="20" fill="url(#roseRed1)" transform="rotate(-70)"/>
+                            <ellipse cx="22" cy="5" rx="24" ry="21" fill="url(#roseRed2)" transform="rotate(110)"/>
+                            <ellipse cx="-22" cy="5" rx="24" ry="21" fill="url(#roseRed1)" transform="rotate(-110)"/>
+                            <ellipse cx="12" cy="22" rx="22" ry="20" fill="url(#roseRed2)" transform="rotate(150)"/>
+                            <ellipse cx="-12" cy="22" rx="22" ry="20" fill="url(#roseRed1)" transform="rotate(-150)"/>
+                            <ellipse cx="0" cy="-20" rx="18" ry="16" fill="#c2185b" transform="rotate(35)"/>
+                            <ellipse cx="15" cy="-10" rx="16" ry="15" fill="#ad1457" transform="rotate(80)"/>
+                            <ellipse cx="-15" cy="-10" rx="16" ry="15" fill="#c2185b" transform="rotate(-80)"/>
+                            <ellipse cx="10" cy="12" rx="17" ry="15" fill="#ad1457" transform="rotate(125)"/>
+                            <ellipse cx="-10" cy="12" rx="17" ry="15" fill="#c2185b" transform="rotate(-125)"/>
+                            <ellipse cx="0" cy="-8" rx="12" ry="10" fill="#880e4f" transform="rotate(15)"/>
+                            <ellipse cx="8" cy="-2" rx="10" ry="9" fill="#ad1457" transform="rotate(60)"/>
+                            <ellipse cx="-5" cy="5" rx="10" ry="9" fill="#880e4f" transform="rotate(-45)"/>
+                            <ellipse cx="0" cy="0" rx="7" ry="6" fill="#560027"/>
+                            <path d="M-5 -5 Q0 -12 5 -5" stroke="#ff8fa3" stroke-width="0.5" fill="none" opacity="0.6"/>
+                            <path d="M-8 2 Q0 8 8 2" stroke="#ff8fa3" stroke-width="0.5" fill="none" opacity="0.6"/>
+                        </g>
+
+                        <!-- Rosa Izquierda Superior -->
+                        <g id="rose-left-top" transform="translate(140, 90) scale(0.75)">
+                            <ellipse cx="0" cy="-12" rx="30" ry="26" fill="url(#roseRed1)" transform="rotate(10)"/>
+                            <ellipse cx="18" cy="-3" rx="26" ry="24" fill="url(#roseRed2)" transform="rotate(55)"/>
+                            <ellipse cx="-16" cy="-3" rx="26" ry="24" fill="url(#roseRed1)" transform="rotate(-40)"/>
+                            <ellipse cx="12" cy="12" rx="24" ry="22" fill="url(#roseRed2)" transform="rotate(100)"/>
+                            <ellipse cx="-10" cy="12" rx="24" ry="22" fill="url(#roseRed1)" transform="rotate(-85)"/>
+                            <ellipse cx="0" cy="-20" rx="20" ry="18" fill="url(#roseRed1)" transform="rotate(30)"/>
+                            <ellipse cx="14" cy="-14" rx="18" ry="16" fill="#c2185b" transform="rotate(75)"/>
+                            <ellipse cx="-12" cy="-14" rx="18" ry="16" fill="#ad1457" transform="rotate(-60)"/>
+                            <ellipse cx="0" cy="-5" rx="14" ry="12" fill="#880e4f"/>
+                            <ellipse cx="5" cy="0" rx="10" ry="9" fill="#ad1457" transform="rotate(45)"/>
+                            <ellipse cx="-3" cy="4" rx="10" ry="9" fill="#880e4f" transform="rotate(-30)"/>
+                            <ellipse cx="0" cy="0" rx="6" ry="5" fill="#560027"/>
+                        </g>
+
+                        <!-- Rosa Derecha Superior -->
+                        <g id="rose-right-top" transform="translate(260, 85) scale(0.7)">
+                            <ellipse cx="0" cy="-12" rx="30" ry="26" fill="url(#roseRed2)" transform="rotate(-10)"/>
+                            <ellipse cx="16" cy="-4" rx="26" ry="24" fill="url(#roseRed1)" transform="rotate(40)"/>
+                            <ellipse cx="-18" cy="-4" rx="26" ry="24" fill="url(#roseRed2)" transform="rotate(-55)"/>
+                            <ellipse cx="10" cy="12" rx="24" ry="22" fill="url(#roseRed1)" transform="rotate(85)"/>
+                            <ellipse cx="-12" cy="12" rx="24" ry="22" fill="url(#roseRed2)" transform="rotate(-100)"/>
+                            <ellipse cx="0" cy="-20" rx="20" ry="18" fill="url(#roseRed2)" transform="rotate(-25)"/>
+                            <ellipse cx="12" cy="-14" rx="18" ry="16" fill="#ad1457" transform="rotate(60)"/>
+                            <ellipse cx="-14" cy="-14" rx="18" ry="16" fill="#c2185b" transform="rotate(-75)"/>
+                            <ellipse cx="0" cy="-5" rx="14" ry="12" fill="#880e4f"/>
+                            <ellipse cx="-5" cy="0" rx="10" ry="9" fill="#ad1457" transform="rotate(-45)"/>
+                            <ellipse cx="3" cy="4" rx="10" ry="9" fill="#880e4f" transform="rotate(30)"/>
+                            <ellipse cx="0" cy="0" rx="6" ry="5" fill="#560027"/>
+                        </g>
+
+                        <!-- Rosa Izquierda Media -->
+                        <g id="rose-left-mid" transform="translate(125, 160) scale(0.65)">
+                            <ellipse cx="0" cy="-12" rx="30" ry="26" fill="url(#rosePink)" transform="rotate(20)"/>
+                            <ellipse cx="18" cy="-3" rx="26" ry="24" fill="url(#roseRed1)" transform="rotate(65)"/>
+                            <ellipse cx="-16" cy="-3" rx="26" ry="24" fill="url(#rosePink)" transform="rotate(-25)"/>
+                            <ellipse cx="12" cy="12" rx="24" ry="22" fill="url(#roseRed1)" transform="rotate(110)"/>
+                            <ellipse cx="-10" cy="12" rx="24" ry="22" fill="url(#rosePink)" transform="rotate(-70)"/>
+                            <ellipse cx="0" cy="-20" rx="20" ry="18" fill="url(#rosePink)" transform="rotate(40)"/>
+                            <ellipse cx="14" cy="-14" rx="18" ry="16" fill="#c2185b" transform="rotate(85)"/>
+                            <ellipse cx="-12" cy="-14" rx="18" ry="16" fill="#ad1457" transform="rotate(-50)"/>
+                            <ellipse cx="0" cy="-5" rx="14" ry="12" fill="#880e4f"/>
+                            <ellipse cx="5" cy="0" rx="10" ry="9" fill="#ad1457" transform="rotate(55)"/>
+                            <ellipse cx="-3" cy="4" rx="10" ry="9" fill="#880e4f" transform="rotate(-35)"/>
+                            <ellipse cx="0" cy="0" rx="6" ry="5" fill="#560027"/>
+                        </g>
+
+                        <!-- Rosa Derecha Media -->
+                        <g id="rose-right-mid" transform="translate(275, 155) scale(0.6)">
+                            <ellipse cx="0" cy="-12" rx="30" ry="26" fill="url(#roseRed1)" transform="rotate(-20)"/>
+                            <ellipse cx="16" cy="-4" rx="26" ry="24" fill="url(#roseRed2)" transform="rotate(35)"/>
+                            <ellipse cx="-18" cy="-4" rx="26" ry="24" fill="url(#roseRed1)" transform="rotate(-65)"/>
+                            <ellipse cx="10" cy="12" rx="24" ry="22" fill="url(#roseRed2)" transform="rotate(80)"/>
+                            <ellipse cx="-12" cy="12" rx="24" ry="22" fill="url(#roseRed1)" transform="rotate(-110)"/>
+                            <ellipse cx="0" cy="-20" rx="20" ry="18" fill="url(#roseRed2)" transform="rotate(-35)"/>
+                            <ellipse cx="12" cy="-14" rx="18" ry="16" fill="#ad1457" transform="rotate(70)"/>
+                            <ellipse cx="-14" cy="-14" rx="18" ry="16" fill="#c2185b" transform="rotate(-85)"/>
+                            <ellipse cx="0" cy="-5" rx="14" ry="12" fill="#880e4f"/>
+                            <ellipse cx="-5" cy="0" rx="10" ry="9" fill="#ad1457" transform="rotate(-55)"/>
+                            <ellipse cx="3" cy="4" rx="10" ry="9" fill="#880e4f" transform="rotate(40)"/>
+                            <ellipse cx="0" cy="0" rx="6" ry="5" fill="#560027"/>
+                        </g>
+
+                        <!-- Rosa Inferior Izquierda -->
+                        <g id="rose-left-bottom" transform="translate(150, 220) scale(0.55)">
+                            <ellipse cx="0" cy="-12" rx="30" ry="26" fill="url(#rosePink)" transform="rotate(15)"/>
+                            <ellipse cx="18" cy="-3" rx="26" ry="24" fill="url(#roseRed1)" transform="rotate(60)"/>
+                            <ellipse cx="-16" cy="-3" rx="26" ry="24" fill="url(#rosePink)" transform="rotate(-30)"/>
+                            <ellipse cx="12" cy="12" rx="24" ry="22" fill="url(#roseRed1)" transform="rotate(105)"/>
+                            <ellipse cx="-10" cy="12" rx="24" ry="22" fill="url(#rosePink)" transform="rotate(-75)"/>
+                            <ellipse cx="0" cy="-20" rx="20" ry="18" fill="url(#rosePink)" transform="rotate(35)"/>
+                            <ellipse cx="14" cy="-14" rx="18" ry="16" fill="#c2185b" transform="rotate(80)"/>
+                            <ellipse cx="-12" cy="-14" rx="18" ry="16" fill="#ad1457" transform="rotate(-55)"/>
+                            <ellipse cx="0" cy="-5" rx="14" ry="12" fill="#880e4f"/>
+                            <ellipse cx="5" cy="0" rx="10" ry="9" fill="#ad1457" transform="rotate(50)"/>
+                            <ellipse cx="-3" cy="4" rx="10" ry="9" fill="#880e4f" transform="rotate(-40)"/>
+                            <ellipse cx="0" cy="0" rx="6" ry="5" fill="#560027"/>
+                        </g>
+
+                        <!-- Rosa Inferior Derecha -->
+                        <g id="rose-right-bottom" transform="translate(250, 215) scale(0.5)">
+                            <ellipse cx="0" cy="-12" rx="30" ry="26" fill="url(#roseRed2)" transform="rotate(-15)"/>
+                            <ellipse cx="16" cy="-4" rx="26" ry="24" fill="url(#roseRed1)" transform="rotate(45)"/>
+                            <ellipse cx="-18" cy="-4" rx="26" ry="24" fill="url(#roseRed2)" transform="rotate(-60)"/>
+                            <ellipse cx="10" cy="12" rx="24" ry="22" fill="url(#roseRed1)" transform="rotate(90)"/>
+                            <ellipse cx="-12" cy="12" rx="24" ry="22" fill="url(#roseRed2)" transform="rotate(-105)"/>
+                            <ellipse cx="0" cy="-20" rx="20" ry="18" fill="url(#roseRed2)" transform="rotate(-30)"/>
+                            <ellipse cx="12" cy="-14" rx="18" ry="16" fill="#ad1457" transform="rotate(75)"/>
+                            <ellipse cx="-14" cy="-14" rx="18" ry="16" fill="#c2185b" transform="rotate(-80)"/>
+                            <ellipse cx="0" cy="-5" rx="14" ry="12" fill="#880e4f"/>
+                            <ellipse cx="-5" cy="0" rx="10" ry="9" fill="#ad1457" transform="rotate(-50)"/>
+                            <ellipse cx="3" cy="4" rx="10" ry="9" fill="#880e4f" transform="rotate(35)"/>
+                            <ellipse cx="0" cy="0" rx="6" ry="5" fill="#560027"/>
+                        </g>
+
+                        <!-- Botones -->
+                        <g id="bud-left" transform="translate(170, 260) scale(0.35)">
+                            <ellipse cx="0" cy="-8" rx="20" ry="18" fill="url(#rosePink)" transform="rotate(10)"/>
+                            <ellipse cx="12" cy="-2" rx="18" ry="16" fill="url(#roseRed1)" transform="rotate(50)"/>
+                            <ellipse cx="-10" cy="-2" rx="18" ry="16" fill="url(#rosePink)" transform="rotate(-30)"/>
+                            <ellipse cx="0" cy="8" rx="16" ry="14" fill="url(#roseRed1)" transform="rotate(90)"/>
+                            <ellipse cx="0" cy="-12" rx="14" ry="12" fill="#c2185b"/>
+                            <ellipse cx="0" cy="0" rx="8" ry="7" fill="#880e4f"/>
+                        </g>
+
+                        <g id="bud-right" transform="translate(230, 255) scale(0.3)">
+                            <ellipse cx="0" cy="-8" rx="20" ry="18" fill="url(#roseRed2)" transform="rotate(-10)"/>
+                            <ellipse cx="10" cy="-2" rx="18" ry="16" fill="url(#roseRed1)" transform="rotate(40)"/>
+                            <ellipse cx="-12" cy="-2" rx="18" ry="16" fill="url(#roseRed2)" transform="rotate(-50)"/>
+                            <ellipse cx="0" cy="8" rx="16" ry="14" fill="url(#roseRed1)" transform="rotate(-90)"/>
+                            <ellipse cx="0" cy="-12" rx="14" ry="12" fill="#ad1457"/>
+                            <ellipse cx="0" cy="0" rx="8" ry="7" fill="#880e4f"/>
+                        </g>
+
+                        <!-- Pétalos sueltos -->
+                        <g id="falling-petals">
+                            <ellipse cx="120" cy="350" rx="8" ry="6" fill="#e91e63" transform="rotate(30)" opacity="0.8"/>
+                            <ellipse cx="280" cy="380" rx="7" ry="5" fill="#f48fb1" transform="rotate(-45)" opacity="0.7"/>
+                            <ellipse cx="150" cy="420" rx="6" ry="5" fill="#c2185b" transform="rotate(60)" opacity="0.6"/>
+                            <ellipse cx="260" cy="400" rx="8" ry="6" fill="#ff8a80" transform="rotate(-20)" opacity="0.75"/>
+                            <ellipse cx="180" cy="460" rx="7" ry="5" fill="#e91e63" transform="rotate(40)" opacity="0.7"/>
+                            <ellipse cx="240" cy="440" rx="6" ry="5" fill="#f48fb1" transform="rotate(-55)" opacity="0.65"/>
+                        </g>
+
+                        <!-- Moño -->
+                        <g id="ribbon" transform="translate(200, 420)">
+                            <path d="M-30 -10 Q-50 10 -40 30 Q-20 40 0 20 Q20 40 40 30 Q50 10 30 -10 Q0 -20 -30 -10Z" fill="url(#ribbonGrad)" opacity="0.9"/>
+                            <path d="M-20 5 Q-35 20 -25 35 Q-10 40 0 25" fill="none" stroke="#b71c1c" stroke-width="1" opacity="0.5"/>
+                            <path d="M20 5 Q35 20 25 35 Q10 40 0 25" fill="none" stroke="#b71c1c" stroke-width="1" opacity="0.5"/>
+                            <circle cx="0" cy="5" r="8" fill="#d32f2f"/>
+                            <circle cx="0" cy="5" r="5" fill="#ff8a80"/>
+                            <path d="M-5 15 Q-15 40 -10 70 Q-5 85 0 80" fill="none" stroke="url(#ribbonGrad)" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+                            <path d="M5 15 Q15 40 10 70 Q5 85 0 80" fill="none" stroke="url(#ribbonGrad)" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            <div class="flower-caption">Para la mujer más especial del mundo</div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════════════════ -->
+        <!-- ║  TUS FOTOS - ASEGÚRATE DE TENER LA CARPETA images/ CON:      ║ -->
+        <!-- ║  - images/foto1.jpg                                          ║ -->
+        <!-- ║  - images/foto2.jpg                                          ║ -->
+        <!-- ║  - images/foto3.jpg                                          ║ -->
+        <!-- ═══════════════════════════════════════════════════════════════ -->
+
+        <div class="photos-section">
+            <!-- Foto 1 -->
+            <div class="photo-card">
+                <div class="photo-wrapper">
+                    <img src="images/foto1.jpg" alt="Foto 1">
+                </div>
+            </div>
+            
+            <!-- Foto 2 -->
+            <div class="photo-card">
+                <div class="photo-wrapper">
+                    <img src="images/foto2.jpg" alt="Foto 2">
+                </div>
+            </div>
+            
+            <!-- Foto 3 -->
+            <div class="photo-card">
+                <div class="photo-wrapper">
+                    <img src="images/foto3.jpg" alt="Foto 3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            for (let i = 0; i < 8; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (10 + Math.random() * 10) + 's';
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                petal.style.width = (10 + Math.random() * 15) + 'px';
+                petal.style.height = petal.style.width;
+                document.body.appendChild(petal);
+            }
+
+            document.addEventListener('mousemove', function(e) {
+                const bouquet = document.querySelector('.bouquet-wrapper');
+                const x = (window.innerWidth - e.pageX) / 60;
+                const y = (window.innerHeight - e.pageY) / 60;
+                bouquet.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
